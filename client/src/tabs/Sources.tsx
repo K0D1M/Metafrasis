@@ -258,37 +258,38 @@ export function SourcesTab({
           {notice && <span className="badge">{notice}</span>}
           {error && <span className="field-error">{error}</span>}
         </div>
-        {isManager && (
-          <div className="row">
-            {activeFolder && (
-              <>
-                <button className="ghost icon-btn" onClick={() => setRenamingFolder(activeFolder)}>
-                  <Icon name="edit" />
-                  {el.sources.renameFolder}
-                </button>
-                <button
-                  className="ghost danger icon-btn"
-                  onClick={() => void handleDeleteFolder(activeFolder)}
-                >
-                  <Icon name="delete" />
-                  {el.sources.deleteFolder}
-                </button>
-              </>
-            )}
+        <div className="row">
+          {isManager && activeFolder && (
+            <>
+              <button className="ghost icon-btn" onClick={() => setRenamingFolder(activeFolder)}>
+                <Icon name="edit" />
+                {el.sources.renameFolder}
+              </button>
+              <button
+                className="ghost danger icon-btn"
+                onClick={() => void handleDeleteFolder(activeFolder)}
+              >
+                <Icon name="delete" />
+                {el.sources.deleteFolder}
+              </button>
+            </>
+          )}
+          {isManager && (
             <button className="icon-btn" onClick={() => setCreatingFolder(true)}>
               <Icon name="folder" />
               {el.sources.newFolder}
             </button>
-            <button
-              className="primary icon-btn"
-              onClick={() => addInput.current?.click()}
-              disabled={inFlight.has('add')}
-            >
-              <Icon name="upload" />
-              {inFlight.has('add') ? el.app.loading : el.sources.addFile}
-            </button>
-          </div>
-        )}
+          )}
+          {/* Νέο αρχείο: όλα τα μέλη (και οι μεταφραστές). Φάκελοι, ενημέρωση, μετακίνηση και διαγραφή μένουν στον διαχειριστή. */}
+          <button
+            className="primary icon-btn"
+            onClick={() => addInput.current?.click()}
+            disabled={inFlight.has('add')}
+          >
+            <Icon name="upload" />
+            {inFlight.has('add') ? el.app.loading : el.sources.addFile}
+          </button>
+        </div>
       </div>
 
       <input
@@ -351,7 +352,7 @@ export function SourcesTab({
           <div style={{ flex: 1, minWidth: 0 }}>
             <DropZone
               accept="application/json,.json"
-              disabled={!isManager || inFlight.has('add')}
+              disabled={inFlight.has('add')}
               onFiles={(files) => {
                 // Ίδια σημασιολογία με το κουμπί «Προσθήκη Αρχείου»: ένα αρχείο τη φορά.
                 const file = files[0];

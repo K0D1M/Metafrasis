@@ -370,9 +370,10 @@ function ndjsonEmitter(res: Response): (stage: string, extra?: object) => void {
   return (stage, extra) => res.write(`${JSON.stringify({ stage, ...extra })}\n`);
 }
 
+/** Ανέβασμα νέου αρχείου: επιτρέπεται σε κάθε μέλος, όχι μόνο στον διαχειριστή. */
 filesRouter.post(
   '/',
-  requireProjectRole({ managerOnly: true }),
+  requireProjectRole(),
   upload.single('file'),
   async (req, res) => {
     if (!req.file) {
